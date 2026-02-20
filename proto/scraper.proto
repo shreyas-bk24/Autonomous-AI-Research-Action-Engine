@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package scraper;
+
+option go_package = "github.com/shreyas-bk24/Autonomous-AI-Research-Action-Engine/services/crawler/proto";
+
+// Scraper service provides web scraping capabilities.
+service Scraper {
+  // Scrape fetches the HTML content of a given URL.
+  rpc Scrape(ScrapeRequest) returns (ScrapeResponse);
+}
+
+message ScrapeRequest {
+  string url = 1;
+}
+
+message ScrapeResponse {
+  string html = 1;
+  int32 status_code = 2;
+  string error = 3;
+}
