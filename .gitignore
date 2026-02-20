@@ -1,0 +1,24 @@
+# Go
+services/crawler/crawler
+services/crawler/vendor/
+
+# Rust
+services/processor/target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

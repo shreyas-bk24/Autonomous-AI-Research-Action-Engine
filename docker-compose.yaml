@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  crawler:
+    build:
+      context: ./services/crawler
+      dockerfile: Dockerfile
+    ports:
+      - "50051:50051"
+    networks:
+      - research-net
+
+  processor:
+    build:
+      context: ./services/processor
+      dockerfile: Dockerfile
+    volumes:
+      - processor-lib:/usr/local/lib/python3.12/site-packages
+    networks:
+      - research-net
+
+  brain:
+    build:
+      context: ./services/brain
+      dockerfile: Dockerfile
+    environment:
+      - CRAWLER_HOST=crawler
+      - CRAWLER_PORT=50051
+    depends_on:
+      - crawler
+      - processor
+    volumes:
+      - processor-lib:/usr/local/lib/python3.12/site-packages/processor-lib
+    stdin_open: true
+    tty: true
+    networks:
+      - research-net
+
+networks:
+  research-net:
+    driver: bridge
+
+volumes:
+  processor-lib:
